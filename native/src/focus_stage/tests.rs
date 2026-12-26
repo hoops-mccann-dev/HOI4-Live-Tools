@@ -445,9 +445,17 @@ fn nonqueued_transport_cause_survives_without_reopening_terminal_attempt() {
     drop(j);
     let mut j = Journal::open(&sc.path()).unwrap();
     assert_eq!(
-        run(&mut j, "refused", t, &a, &g, &mut f, Duration::from_secs(10))
-            .unwrap_err()
-            .code,
+        run(
+            &mut j,
+            "refused",
+            t,
+            &a,
+            &g,
+            &mut f,
+            Duration::from_secs(10)
+        )
+        .unwrap_err()
+        .code,
         "input_not_queued"
     );
     assert_eq!(f.dispatches, 1);

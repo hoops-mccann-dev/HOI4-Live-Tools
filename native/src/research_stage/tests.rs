@@ -1208,9 +1208,17 @@ fn category_unproven_intent_closes_and_holds_no_stage_after_restart() {
             target(stage)
         };
         assert_eq!(
-            execute(&mut j, "another", t, &a, &g, &mut f, Duration::from_secs(10))
-                .unwrap_err()
-                .code,
+            execute(
+                &mut j,
+                "another",
+                t,
+                &a,
+                &g,
+                &mut f,
+                Duration::from_secs(10)
+            )
+            .unwrap_err()
+            .code,
             "fixture_end"
         );
     }
