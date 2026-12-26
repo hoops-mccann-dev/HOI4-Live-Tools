@@ -32,6 +32,8 @@ The macOS runtime now reads 1.20.3.0.bb4c (9926). Reads, orders, saving and relo
 running game. Some windows and fields are not available on this build yet:
 [limits on macOS](docs/STATUS.md#limits-on-macos).
 
+- Live Tools installs with Python 3.15 from python.org.
+
 ### Linux
 
 On Linux, 1.6.0 reads the same build, 9926. Start the game with `hoi4-live start`.
