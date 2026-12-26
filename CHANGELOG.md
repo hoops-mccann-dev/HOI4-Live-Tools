@@ -32,7 +32,7 @@ The macOS runtime now reads 1.20.3.0.bb4c (9926). Reads, orders, saving and relo
 running game. Some windows and fields are not available on this build yet:
 [limits on macOS](docs/STATUS.md#limits-on-macos).
 
-- Live Tools installs with Python 3.15 from python.org.
+- Live Tools installs and runs with Python 3.15 from python.org.
 
 ### Linux
 

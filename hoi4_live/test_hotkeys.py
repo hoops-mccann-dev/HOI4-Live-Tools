@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import ntpath
 import os
 from pathlib import Path, PureWindowsPath
 import re
@@ -39,10 +40,16 @@ def _require(ok, reason):
         raise ValueError(reason)
 
 
+def _reserved(part):
+    # Python 3.15 has no PureWindowsPath.is_reserved. Its successor came with 3.13.
+    successor = getattr(ntpath, "isreserved", None)
+    return successor(part) if successor else PureWindowsPath(part).is_reserved()
+
+
 def _relative(name):
     _require(isinstance(name, str) and not re.search(r'[\\:"<>|?*\x00-\x1f]', name)
              and all(part not in ("", ".", "..") and not part.endswith((".", " "))
-                     and not PureWindowsPath(part).is_reserved() for part in name.split("/")),
+                     and not _reserved(part) for part in name.split("/")),
              "Unsafe hotkey overlay path.")
     return name
 
